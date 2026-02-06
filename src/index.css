@@ -1,0 +1,472 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* JeevanRP Herbal - Premium Ayurvedic Theme */
+
+@layer base {
+  :root {
+    /* Rich Ayurvedic Dark Theme */
+    --background: 24 30% 6%;
+    --foreground: 36 30% 95%;
+
+    /* Cards with warm glassmorphism */
+    --card: 24 25% 10%;
+    --card-foreground: 36 30% 95%;
+
+    /* Popover */
+    --popover: 24 25% 8%;
+    --popover-foreground: 36 30% 95%;
+
+    /* Golden Accent - Primary Brand Color */
+    --primary: 43 85% 55%;
+    --primary-foreground: 24 30% 8%;
+
+    /* Warm brown secondary */
+    --secondary: 24 20% 14%;
+    --secondary-foreground: 36 20% 85%;
+
+    /* Muted surfaces */
+    --muted: 24 18% 12%;
+    --muted-foreground: 36 15% 55%;
+
+    /* Deep forest green accent for herbs */
+    --accent: 140 35% 30%;
+    --accent-foreground: 36 30% 95%;
+
+    /* Destructive */
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Borders & Inputs */
+    --border: 24 20% 18%;
+    --input: 24 20% 15%;
+    --ring: 43 85% 55%;
+
+    --radius: 1rem;
+
+    /* Custom tokens */
+    --glass: 24 25% 12% / 0.7;
+    --glass-border: 43 40% 30% / 0.2;
+    --gradient-primary: linear-gradient(135deg, hsl(43 85% 55%), hsl(38 80% 45%));
+    --gradient-gold: linear-gradient(135deg, hsl(43 85% 60%), hsl(35 90% 50%), hsl(43 85% 55%));
+    --gradient-dark: linear-gradient(180deg, hsl(24 30% 8%), hsl(24 35% 4%));
+    --gradient-leaf: linear-gradient(135deg, hsl(140 35% 30%), hsl(120 30% 25%));
+    --shadow-glow: 0 0 40px hsl(43 85% 55% / 0.25);
+    --shadow-card: 0 8px 32px hsl(24 40% 4% / 0.5);
+    --shadow-gold: 0 4px 20px hsl(43 85% 55% / 0.2);
+
+    /* Sidebar */
+    --sidebar-background: 24 25% 8%;
+    --sidebar-foreground: 36 20% 85%;
+    --sidebar-primary: 43 85% 55%;
+    --sidebar-primary-foreground: 24 30% 8%;
+    --sidebar-accent: 24 20% 14%;
+    --sidebar-accent-foreground: 36 20% 85%;
+    --sidebar-border: 24 20% 18%;
+    --sidebar-ring: 43 85% 55%;
+  }
+
+  .dark {
+    --background: 24 30% 6%;
+    --foreground: 36 30% 95%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+    background-image: 
+      radial-gradient(ellipse at 20% 0%, hsl(43 85% 55% / 0.03) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 100%, hsl(140 35% 30% / 0.05) 0%, transparent 50%);
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  /* Decorative leaf pattern overlay */
+  .leaf-pattern {
+    position: relative;
+  }
+  
+  .leaf-pattern::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30 5c-8 8-15 20-5 30s22 3 30-5c-8 8-15 20-5 30' stroke='%234a7c59' stroke-width='0.5' fill='none' opacity='0.1'/%3E%3C/svg%3E");
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  /* Floating leaf decorations */
+  .leaf-decoration {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 10 C20 30 10 60 50 90 C90 60 80 30 50 10Z' fill='%234a7c59' opacity='0.15'/%3E%3Cpath d='M50 20 L50 80' stroke='%234a7c59' stroke-width='1' opacity='0.2'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .leaf-left {
+    left: -30px;
+    top: 20%;
+    transform: rotate(-20deg);
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .leaf-right {
+    right: -30px;
+    top: 40%;
+    transform: rotate(20deg) scaleX(-1);
+    animation: float 6s ease-in-out infinite 2s;
+  }
+
+  /* Gold ornamental border */
+  .ornamental-border {
+    position: relative;
+    border: 1px solid hsl(43 85% 55% / 0.2);
+  }
+
+  .ornamental-border::before,
+  .ornamental-border::after {
+    content: '❧';
+    position: absolute;
+    color: hsl(43 85% 55% / 0.4);
+    font-size: 1.5rem;
+  }
+
+  .ornamental-border::before {
+    top: -0.75rem;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .ornamental-border::after {
+    bottom: -0.75rem;
+    left: 50%;
+    transform: translateX(-50%) rotate(180deg);
+  }
+
+  /* Glassmorphism card with gold tint */
+  .glass-card {
+    @apply bg-card/70 backdrop-blur-xl rounded-2xl;
+    border: 1px solid hsl(43 85% 55% / 0.15);
+    box-shadow: 
+      var(--shadow-card),
+      inset 0 1px 0 hsl(43 85% 55% / 0.1);
+  }
+
+  /* Premium gold card variant */
+  .gold-card {
+    @apply bg-card/80 backdrop-blur-xl rounded-2xl;
+    border: 1px solid hsl(43 85% 55% / 0.25);
+    background-image: linear-gradient(
+      135deg,
+      hsl(43 85% 55% / 0.05) 0%,
+      transparent 50%,
+      hsl(43 85% 55% / 0.02) 100%
+    );
+    box-shadow: 
+      var(--shadow-card),
+      0 0 20px hsl(43 85% 55% / 0.1);
+  }
+
+  /* Glowing primary button */
+  .btn-primary-glow {
+    @apply bg-primary text-primary-foreground font-semibold rounded-xl px-6 py-3;
+    background-image: var(--gradient-gold);
+    box-shadow: var(--shadow-glow);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary-glow::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, hsl(0 0% 100% / 0.2), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+  }
+
+  .btn-primary-glow:hover::before {
+    transform: translateX(100%);
+  }
+
+  .btn-primary-glow:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 60px hsl(43 85% 55% / 0.4);
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-gold);
+  }
+
+  /* Ayurvedic green text */
+  .text-herbal {
+    color: hsl(140 35% 45%);
+  }
+
+  /* Badge styles */
+  .badge-discount {
+    @apply text-xs font-bold px-2 py-1 rounded-lg;
+    background: var(--gradient-gold);
+    color: hsl(24 30% 8%);
+  }
+
+  .badge-bestseller {
+    @apply text-xs font-bold px-2 py-1 rounded-lg;
+    background: var(--gradient-leaf);
+    color: hsl(36 30% 95%);
+  }
+
+  /* Ayurvedic badge */
+  .badge-ayurvedic {
+    @apply text-xs font-medium px-3 py-1 rounded-full;
+    background: hsl(140 35% 30% / 0.2);
+    border: 1px solid hsl(140 35% 40% / 0.3);
+    color: hsl(140 35% 55%);
+  }
+
+  /* Bottom navigation */
+  .bottom-nav {
+    @apply fixed bottom-0 left-0 right-0 z-50;
+    @apply bg-card/90 backdrop-blur-xl;
+    border-top: 1px solid hsl(43 85% 55% / 0.15);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .bottom-nav-item {
+    @apply flex flex-col items-center justify-center py-2 px-4 text-muted-foreground transition-all;
+  }
+
+  .bottom-nav-item.active {
+    @apply text-primary;
+  }
+
+  .bottom-nav-item.active svg {
+    filter: drop-shadow(0 0 8px hsl(43 85% 55% / 0.6));
+  }
+
+  /* Product card hover */
+  .product-card {
+    @apply glass-card overflow-hidden transition-all duration-300;
+  }
+
+  .product-card:hover {
+    transform: translateY(-4px);
+    border-color: hsl(43 85% 55% / 0.3);
+    box-shadow: 
+      0 12px 40px hsl(24 40% 4% / 0.5),
+      0 0 30px hsl(43 85% 55% / 0.15);
+  }
+
+  /* Hero overlay with warm tones */
+  .hero-overlay {
+    background: linear-gradient(
+      to bottom,
+      hsl(24 30% 6% / 0.2) 0%,
+      hsl(24 30% 6% / 0.5) 40%,
+      hsl(24 30% 6% / 0.95) 100%
+    );
+  }
+
+  /* Premium section divider */
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(43 85% 55% / 0.3),
+      transparent
+    );
+  }
+
+  /* Leaf accent line */
+  .leaf-accent {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .leaf-accent::before,
+  .leaf-accent::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(140 35% 40% / 0.4), transparent);
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(43 85% 55% / 0.3);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(43 85% 55% / 0.5);
+  }
+
+  /* Animate in */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0) rotate(var(--rotation, -20deg));
+    }
+    50% {
+      transform: translateY(-15px) rotate(var(--rotation, -20deg));
+    }
+  }
+
+  @keyframes shimmerGold {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  .animate-shimmer-gold {
+    background: linear-gradient(
+      90deg,
+      hsl(43 85% 55% / 0),
+      hsl(43 85% 55% / 0.3),
+      hsl(43 85% 55% / 0)
+    );
+    background-size: 200% 100%;
+    animation: shimmerGold 3s infinite;
+  }
+
+  /* Stagger children */
+  .stagger-children > * {
+    opacity: 0;
+    animation: fadeInUp 0.5s ease-out forwards;
+  }
+
+  .stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
+  .stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
+  .stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+  .stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
+  .stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
+  .stagger-children > *:nth-child(6) { animation-delay: 0.6s; }
+
+  /* Rating stars */
+  .star-filled {
+    @apply text-primary;
+    filter: drop-shadow(0 0 2px hsl(43 85% 55% / 0.5));
+  }
+
+  /* Trust badge */
+  .trust-badge {
+    @apply flex items-center gap-2 backdrop-blur-sm px-4 py-2 rounded-xl text-sm;
+    background: hsl(24 25% 12% / 0.8);
+    border: 1px solid hsl(43 85% 55% / 0.15);
+  }
+
+  /* Section headers */
+  .section-label {
+    @apply text-sm font-semibold tracking-wider uppercase mb-2;
+    color: hsl(43 85% 55%);
+    text-shadow: 0 0 20px hsl(43 85% 55% / 0.3);
+  }
+
+  .section-title {
+    @apply text-2xl md:text-3xl font-bold text-foreground;
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* Ornamental heading */
+  .ornamental-heading {
+    position: relative;
+    display: inline-block;
+  }
+
+  .ornamental-heading::before,
+  .ornamental-heading::after {
+    content: '✦';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: hsl(43 85% 55% / 0.5);
+    font-size: 0.75rem;
+  }
+
+  .ornamental-heading::before {
+    left: -1.5rem;
+  }
+
+  .ornamental-heading::after {
+    right: -1.5rem;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Safe area padding */
+  .pb-safe {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+
+  /* Gold gradient background */
+  .bg-gold-gradient {
+    background: var(--gradient-gold);
+  }
+
+  /* Herbal gradient background */
+  .bg-herbal-gradient {
+    background: var(--gradient-leaf);
+  }
+}
