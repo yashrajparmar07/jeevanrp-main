@@ -28,8 +28,8 @@ export function StatsSection() {
               <div className="w-12 h-12 rounded-full bg-herbal/20 flex items-center justify-center mx-auto mb-3 group-hover:bg-herbal/30 transition-colors">
                 <stat.icon className="w-6 h-6 text-herbal-light" />
               </div>
-              <div className="text-2xl font-serif font-bold text-primary">{stat.value}</div>
-              <div className="text-xs text-muted-foreground mt-1">{stat.label}</div>
+              <div className="text-2xl font-accent font-bold text-primary">{stat.value}</div>
+              <div className="text-xs text-muted-foreground mt-1 font-sans">{stat.label}</div>
             </div>
           ))}
         </div>
@@ -49,8 +49,8 @@ export function CertificationsSection() {
               <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                 <Award className="w-6 h-6 text-primary" />
               </div>
-              <div className="text-xs font-medium text-foreground">{cert.name}</div>
-              <div className="text-[10px] text-muted-foreground">{cert.description}</div>
+              <div className="text-xs font-medium text-foreground font-accent">{cert.name}</div>
+              <div className="text-[10px] text-muted-foreground font-sans">{cert.description}</div>
             </div>
           ))}
         </div>
@@ -65,7 +65,7 @@ export function CertificationsSection() {
                 className="w-12 h-12 object-contain group-hover:scale-110 transition-transform"
                 loading="lazy"
               />
-              <div className="text-xs font-medium text-foreground">{badge.name}</div>
+              <div className="text-xs font-medium text-foreground font-accent">{badge.name}</div>
             </div>
           ))}
         </div>

@@ -14,8 +14,8 @@ export function Header() {
             <Leaf className="w-6 h-6 text-primary-foreground" />
           </div>
           <div>
-            <span className="font-serif font-bold text-lg text-foreground">JeevanRP</span>
-            <span className="block text-xs text-primary -mt-1">Herbal Veda</span>
+            <span className="font-hero font-bold text-lg text-foreground">JeevanRP</span>
+            <span className="block text-xs text-primary -mt-1 font-accent tracking-wider">Herbal Veda</span>
           </div>
         </Link>
 

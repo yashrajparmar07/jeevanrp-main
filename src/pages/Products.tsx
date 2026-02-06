@@ -31,12 +31,12 @@ export default function Products() {
       <Header />
       <main className="container px-4 py-6">
         <div className="flex items-center justify-between mb-2">
-          <h1 className="text-2xl font-bold text-foreground">Our Products</h1>
+          <h1 className="text-2xl font-bold text-foreground font-hero">Our Products</h1>
           {/* Sort Dropdown */}
           <select
             value={sortIndex}
             onChange={(e) => setSortIndex(Number(e.target.value))}
-            className="text-sm bg-card border border-primary/20 rounded-lg px-3 py-2 text-foreground focus:outline-none focus:border-primary/50"
+            className="text-sm bg-card border border-primary/20 rounded-lg px-3 py-2 text-foreground focus:outline-none focus:border-primary/50 font-accent"
           >
             {SORT_OPTIONS.map((opt, i) => (
               <option key={i} value={i}>
@@ -45,7 +45,7 @@ export default function Products() {
             ))}
           </select>
         </div>
-        <p className="text-muted-foreground mb-6">
+        <p className="text-muted-foreground mb-6 font-display italic">
           Premium Ayurvedic formulas for men's wellness
         </p>
         

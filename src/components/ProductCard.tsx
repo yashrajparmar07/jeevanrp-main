@@ -85,12 +85,12 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
         {/* Rating */}
         <div className="flex items-center gap-1 mb-2">
           <Star className="w-4 h-4 fill-primary text-primary" />
-          <span className="text-sm font-medium text-primary">{product.rating}</span>
-          <span className="text-muted-foreground text-sm">({product.reviewCount})</span>
+          <span className="text-sm font-medium text-primary font-accent">{product.rating}</span>
+          <span className="text-muted-foreground text-sm font-sans">({product.reviewCount})</span>
         </div>
 
         {/* Name */}
-        <h3 className={`font-semibold text-foreground ${compact ? 'text-sm' : 'text-base'} line-clamp-2 mb-1`}>
+        <h3 className={`font-semibold text-foreground font-serif ${compact ? 'text-sm' : 'text-base'} line-clamp-2 mb-1`}>
           {product.name}
         </h3>
 
@@ -102,9 +102,9 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
 
         {/* Price */}
         <div className="flex items-center gap-2">
-          <span className="text-lg font-bold text-primary">{formatPrice(product.price)}</span>
+          <span className="text-lg font-bold text-primary font-accent">{formatPrice(product.price)}</span>
           {product.originalPrice > product.price && (
-            <span className="text-sm text-muted-foreground line-through">
+            <span className="text-sm text-muted-foreground line-through font-accent">
               {formatPrice(product.originalPrice)}
             </span>
           )}

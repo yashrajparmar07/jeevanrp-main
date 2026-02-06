@@ -13,7 +13,7 @@ export function ReviewCard({ review }: { review: typeof reviews[0] }) {
         />
         <div>
           <h4 className="font-serif font-semibold text-foreground">{review.name}, {review.age}</h4>
-          <p className="text-sm text-muted-foreground">{review.location}</p>
+          <p className="text-sm text-muted-foreground font-accent">{review.location}</p>
         </div>
       </div>
 
@@ -27,7 +27,7 @@ export function ReviewCard({ review }: { review: typeof reviews[0] }) {
         <span className="text-sm text-muted-foreground ml-2">{review.duration}</span>
       </div>
 
-      <p className="text-foreground mb-4 italic">"{review.review}"</p>
+      <p className="text-foreground mb-4 italic font-display text-lg">"{review.review}"</p>
 
       <div className="bg-herbal/10 border border-herbal/20 rounded-xl p-3 space-y-2">
         <div className="flex justify-between text-sm">
@@ -35,7 +35,7 @@ export function ReviewCard({ review }: { review: typeof reviews[0] }) {
             <Leaf className="w-3 h-3 text-herbal-light" />
             Energy
           </span>
-          <span className="text-primary font-medium">+{review.improvements.energy}%</span>
+          <span className="text-primary font-medium font-accent">+{review.improvements.energy}%</span>
         </div>
         <div className="w-full bg-muted rounded-full h-1.5">
           <div 
@@ -48,7 +48,7 @@ export function ReviewCard({ review }: { review: typeof reviews[0] }) {
             <Leaf className="w-3 h-3 text-herbal-light" />
             Stamina
           </span>
-          <span className="text-primary font-medium">+{review.improvements.stamina}%</span>
+          <span className="text-primary font-medium font-accent">+{review.improvements.stamina}%</span>
         </div>
         <div className="w-full bg-muted rounded-full h-1.5">
           <div 
@@ -113,14 +113,14 @@ export function TestimonialsSection() {
             <div key={t.id} className="gold-card p-5 relative">
               <Quote className="w-8 h-8 text-primary/20 absolute top-4 right-4" />
               <h4 className="font-serif font-semibold text-primary mb-2">{t.title}</h4>
-              <p className="text-foreground text-sm italic mb-4">"{t.quote}"</p>
+              <p className="text-foreground text-sm italic mb-4 font-display text-base">"{t.quote}"</p>
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-full bg-gradient-gold flex items-center justify-center">
                   <span className="text-primary-foreground text-xs font-bold">{t.name.charAt(0)}</span>
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-foreground">{t.name}</p>
-                  <p className="text-xs text-muted-foreground">{t.location}</p>
+                <p className="text-sm font-medium text-foreground font-accent">{t.name}</p>
+                <p className="text-xs text-muted-foreground font-sans">{t.location}</p>
                 </div>
               </div>
             </div>

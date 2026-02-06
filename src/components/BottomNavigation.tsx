@@ -35,7 +35,7 @@ export function BottomNavigation() {
                   </span>
                 )}
               </div>
-              <span className="text-xs mt-1">{item.label}</span>
+              <span className="text-xs mt-1 font-accent">{item.label}</span>
             </Link>
           );
         })}

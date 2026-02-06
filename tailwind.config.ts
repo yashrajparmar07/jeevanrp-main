@@ -17,6 +17,8 @@ export default {
         sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
         serif: ['Playfair Display', 'Georgia', 'serif'],
         display: ['Cormorant Garamond', 'Georgia', 'serif'],
+        hero: ['DM Serif Display', 'Georgia', 'serif'],
+        accent: ['Space Grotesk', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",

@@ -35,13 +35,13 @@ export function FAQSection() {
               value={`item-${index}`}
               className="gold-card border-0 px-5 data-[state=open]:border-primary/30"
             >
-              <AccordionTrigger className="text-left text-foreground hover:no-underline py-4 font-serif">
+              <AccordionTrigger className="text-left text-foreground hover:no-underline py-4 font-display text-base">
                 <span className="flex items-start gap-2">
                   <Leaf className="w-4 h-4 text-herbal-light mt-1 flex-shrink-0" />
                   {faq.question}
                 </span>
               </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground pb-4 pl-6">
+              <AccordionContent className="text-muted-foreground pb-4 pl-6 font-sans">
                 {faq.answer}
               </AccordionContent>
             </AccordionItem>

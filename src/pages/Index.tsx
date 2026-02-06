@@ -36,19 +36,19 @@ function HeroSection() {
       {/* Content */}
       <div className="relative z-10 container px-4 text-center">
         <div className="animate-fade-in-up">
-          <span className="inline-flex items-center gap-2 bg-herbal/30 text-herbal-light border border-herbal/30 px-4 py-2 rounded-full text-sm font-medium mb-6 backdrop-blur-sm">
+          <span className="inline-flex items-center gap-2 bg-herbal/30 text-herbal-light border border-herbal/30 px-4 py-2 rounded-full text-sm font-medium mb-6 backdrop-blur-sm font-accent">
             <Leaf className="w-4 h-4" />
             100% Natural & AYUSH Certified
           </span>
           
-          <h1 className="font-serif text-4xl md:text-6xl font-bold text-foreground mb-2">
+          <h1 className="font-hero text-4xl md:text-6xl font-bold text-foreground mb-2">
             <span className="text-gradient">Ancient Wisdom</span>
           </h1>
-          <h2 className="font-serif text-2xl md:text-3xl text-foreground/80 mb-4">
+          <h2 className="font-display text-2xl md:text-4xl text-foreground/80 mb-4 italic">
             Modern Wellness
           </h2>
           
-          <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-8">
+          <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-8 font-sans">
             Premium Ayurvedic formulas crafted from 22+ rare herbs 
             for natural vitality and strength.
           </p>
@@ -120,7 +120,7 @@ function HerbsSection() {
             Pure Herbs. Powerful Results
           </span>
           <h2 className="section-title mb-2">The Power Of Pure Herbs</h2>
-          <p className="text-muted-foreground text-sm max-w-xl mx-auto">
+          <p className="text-muted-foreground text-sm max-w-xl mx-auto font-display italic">
             Every formula we create is rooted in authentic Ayurveda and powered by carefully selected herbs.
             These ingredients work in harmony with your body to support strength, balance, and long-term wellness.
           </p>
@@ -140,7 +140,7 @@ function HerbsSection() {
                 loading="lazy"
               />
               <h3 className="font-serif font-semibold text-foreground mb-1">{herb.name}</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">{herb.description}</p>
+              <p className="text-xs text-muted-foreground leading-relaxed font-sans">{herb.description}</p>
             </div>
           ))}
         </div>
@@ -164,11 +164,11 @@ function PromoBanner() {
       <div className="container px-4">
         <div className="gold-card p-5 md:p-6 text-center relative overflow-hidden">
           <Tag className="w-6 h-6 text-primary mx-auto mb-2" />
-          <p className="text-foreground font-serif font-semibold text-lg mb-1">
+          <p className="text-foreground font-display font-semibold text-xl mb-1 italic">
             {promoInfo.text}
           </p>
-          <p className="text-sm text-muted-foreground mb-3">Use Code:</p>
-          <span className="inline-block bg-primary/20 border border-primary/40 text-primary font-bold text-xl px-6 py-2 rounded-lg tracking-widest">
+          <p className="text-sm text-muted-foreground mb-3 font-sans">Use Code:</p>
+          <span className="inline-block bg-primary/20 border border-primary/40 text-primary font-bold text-xl px-6 py-2 rounded-lg tracking-widest font-accent">
             {promoInfo.code}
           </span>
         </div>
@@ -200,7 +200,7 @@ function ConsultationCTA() {
             Free Health Assessment
           </span>
           <h2 className="section-title mb-4">Not Sure Which Product is Right for You?</h2>
-          <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
+          <p className="text-muted-foreground mb-6 max-w-xl mx-auto font-display text-lg">
             Take our quick 2-minute health consultation to get personalized 
             Ayurvedic product recommendations based on your specific health concerns.
           </p>
@@ -237,14 +237,14 @@ function Footer() {
         <div className="text-center">
           <div className="flex items-center justify-center gap-2 mb-2">
             <Leaf className="w-5 h-5 text-herbal-light" />
-            <h3 className="font-serif font-bold text-xl text-foreground">JeevanRP Herbal Veda</h3>
+            <h3 className="font-hero font-bold text-xl text-foreground">JeevanRP Herbal Veda</h3>
           </div>
-          <p className="text-sm text-muted-foreground mb-4 max-w-md mx-auto">
+          <p className="text-sm text-muted-foreground mb-4 max-w-md mx-auto font-display italic">
             Bringing ancient Ayurvedic wisdom to modern wellness. 
             All products are made with 100% natural ingredients.
           </p>
           <LeafBorder className="max-w-xs mx-auto mb-4" />
-          <p className="text-xs text-muted-foreground">
+          <p className="text-xs text-muted-foreground font-accent">
             © 2025 JeevanRP Herbal Veda. All rights reserved.
           </p>
         </div>

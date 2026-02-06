@@ -145,31 +145,31 @@ export default function ProductDetail() {
                 />
               ))}
             </div>
-            <span className="text-sm font-medium">{product.rating}</span>
-            <span className="text-sm text-muted-foreground">({product.reviewCount} reviews)</span>
+            <span className="text-sm font-medium font-accent">{product.rating}</span>
+            <span className="text-sm text-muted-foreground font-sans">({product.reviewCount} reviews)</span>
           </div>
 
           {/* Name & Description */}
-          <h1 className="text-2xl font-bold text-foreground mb-2">{product.name}</h1>
+          <h1 className="text-2xl font-bold text-foreground mb-2 font-hero">{product.name}</h1>
           
           {/* Vendor / Product Type */}
           {(product.vendor || product.productType) && (
-            <p className="text-sm text-primary/70 mb-2">
+            <p className="text-sm text-primary/70 mb-2 font-accent">
               {[product.vendor, product.productType].filter(Boolean).join(' · ')}
             </p>
           )}
 
-          <p className="text-muted-foreground mb-4">{product.description}</p>
+          <p className="text-muted-foreground mb-4 font-display">{product.description}</p>
 
           {/* Price */}
           <div className="flex items-center gap-3 mb-6">
-            <span className="text-3xl font-bold text-primary">{formatPrice(currentPrice)}</span>
+            <span className="text-3xl font-bold text-primary font-accent">{formatPrice(currentPrice)}</span>
             {currentCompareAtPrice > currentPrice && (
               <>
-                <span className="text-lg text-muted-foreground line-through">
+                <span className="text-lg text-muted-foreground line-through font-accent">
                   {formatPrice(currentCompareAtPrice)}
                 </span>
-                <span className="bg-primary/20 text-primary text-sm font-medium px-2 py-1 rounded">
+                <span className="bg-primary/20 text-primary text-sm font-medium px-2 py-1 rounded font-accent">
                   Save {formatPrice(currentCompareAtPrice - currentPrice)}
                 </span>
               </>
@@ -181,7 +181,7 @@ export default function ProductDetail() {
             <div className="mb-6 space-y-4">
               {product.options.map((option) => (
                 <div key={option.id}>
-                  <label className="text-sm font-medium text-foreground mb-2 block">
+                  <label className="text-sm font-medium text-foreground mb-2 block font-accent">
                     {option.name}
                   </label>
                   <div className="flex flex-wrap gap-2">
@@ -222,7 +222,7 @@ export default function ProductDetail() {
 
           {/* Quantity Selector */}
           <div className="flex items-center gap-4 mb-6">
-            <span className="text-sm text-muted-foreground">Quantity:</span>
+            <span className="text-sm text-muted-foreground font-accent">Quantity:</span>
             <div className="flex items-center gap-3 bg-secondary rounded-xl p-1">
               <button 
                 onClick={() => setQuantity(Math.max(1, quantity - 1))}
@@ -262,22 +262,22 @@ export default function ProductDetail() {
           <div className="grid grid-cols-3 gap-3 mb-8">
             <div className="glass-card p-3 text-center">
               <Shield className="w-5 h-5 text-primary mx-auto mb-1" />
-              <span className="text-xs text-muted-foreground">AYUSH Certified</span>
+              <span className="text-xs text-muted-foreground font-accent">AYUSH Certified</span>
             </div>
             <div className="glass-card p-3 text-center">
               <Truck className="w-5 h-5 text-primary mx-auto mb-1" />
-              <span className="text-xs text-muted-foreground">Free Shipping</span>
+              <span className="text-xs text-muted-foreground font-accent">Free Shipping</span>
             </div>
             <div className="glass-card p-3 text-center">
               <Check className="w-5 h-5 text-primary mx-auto mb-1" />
-              <span className="text-xs text-muted-foreground">No Side Effects</span>
+              <span className="text-xs text-muted-foreground font-accent">No Side Effects</span>
             </div>
           </div>
 
           {/* Benefits */}
           {product.benefits.length > 0 && (
             <div className="glass-card p-5 mb-6">
-              <h3 className="font-semibold text-foreground mb-3">Key Benefits</h3>
+              <h3 className="font-semibold text-foreground mb-3 font-serif">Key Benefits</h3>
               <ul className="space-y-2">
                 {product.benefits.map((benefit, i) => (
                   <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
@@ -292,7 +292,7 @@ export default function ProductDetail() {
           {/* Ingredients */}
           {product.ingredients.length > 0 && (
             <div className="glass-card p-5 mb-6">
-              <h3 className="font-semibold text-foreground mb-3">Key Ingredients</h3>
+              <h3 className="font-semibold text-foreground mb-3 font-serif">Key Ingredients</h3>
               <div className="flex flex-wrap gap-2">
                 {product.ingredients.map((ingredient, i) => (
                   <span key={i} className="bg-secondary px-3 py-1 rounded-full text-sm text-muted-foreground">
@@ -306,7 +306,7 @@ export default function ProductDetail() {
           {/* Usage */}
           {product.usage && (
             <div className="glass-card p-5 mb-8">
-              <h3 className="font-semibold text-foreground mb-3">How to Use</h3>
+              <h3 className="font-semibold text-foreground mb-3 font-serif">How to Use</h3>
               <p className="text-sm text-muted-foreground">{product.usage}</p>
             </div>
           )}
@@ -314,7 +314,7 @@ export default function ProductDetail() {
           {/* Product Description HTML (from Shopify rich text) */}
           {product.descriptionHtml && product.descriptionHtml !== product.description && (
             <div className="glass-card p-5 mb-8">
-              <h3 className="font-semibold text-foreground mb-3">Details</h3>
+              <h3 className="font-semibold text-foreground mb-3 font-serif">Details</h3>
               <div 
                 className="text-sm text-muted-foreground prose prose-invert prose-sm max-w-none"
                 dangerouslySetInnerHTML={{ __html: product.descriptionHtml }} 
@@ -325,7 +325,7 @@ export default function ProductDetail() {
           {/* Related Products */}
           {otherProducts.length > 0 && (
             <div className="mb-8">
-              <h3 className="font-semibold text-foreground mb-4">You May Also Like</h3>
+              <h3 className="font-semibold text-foreground mb-4 font-serif">You May Also Like</h3>
               <div className="grid grid-cols-2 gap-4">
                 {otherProducts.map((p) => (
                   <ProductCard key={p.id} product={p} compact />
